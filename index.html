@@ -20,6 +20,18 @@
   .links a:hover, .links a:active { border-color:var(--gold); transform:scale(1.01); }
   .links a.featured { background:linear-gradient(135deg, #2a2208, #1c1c1c); border-color:var(--gold); color:var(--gold-light); }
   .section { margin-top:22px; font-size:13px; letter-spacing:2px; text-transform:uppercase; color:var(--muted); }
+  .searchbox { margin-top:20px; position:sticky; top:10px; z-index:5; }
+  .searchbox input { width:100%; padding:14px 16px; font-size:16px; border-radius:999px; border:1px solid var(--gold); background:#181818; color:var(--text); outline:none; }
+  .searchbox input::placeholder { color:var(--muted); }
+  .cards { margin-top:14px; display:flex; flex-direction:column; gap:10px; text-align:left; }
+  .card { display:flex; align-items:center; gap:14px; background:var(--card); border:1px solid var(--card-border); border-radius:12px; padding:10px 14px 10px 10px; text-decoration:none; color:var(--text); transition:border-color .15s, transform .15s; }
+  .card:hover, .card:active { border-color:var(--gold); transform:scale(1.01); }
+  .card img.thumb { width:64px; height:64px; min-width:64px; border-radius:10px; object-fit:cover; background:#fff; }
+  .card .tile { width:64px; height:64px; min-width:64px; border-radius:10px; background:linear-gradient(135deg, #2a2208, #242424); border:1px solid var(--card-border); display:flex; align-items:center; justify-content:center; font-size:30px; }
+  .card .meta { display:flex; flex-direction:column; gap:3px; }
+  .card .name { font-size:15.5px; font-weight:600; line-height:1.3; }
+  .card .store { font-size:12px; color:var(--gold-light); letter-spacing:.4px; text-transform:uppercase; }
+  .noresults { display:none; margin-top:16px; color:var(--muted); font-size:14px; }
   .disclosure { margin-top:28px; font-size:12.5px; color:var(--muted); line-height:1.5; }
   footer { margin-top:14px; font-size:12px; color:#666; }
 </style>
@@ -34,6 +46,10 @@
     <a href="https://instagram.com/jonesghost" target="_blank" rel="noopener">Instagram @jonesghost</a>
   </div>
 
+  <div class="searchbox">
+    <input type="search" id="finder" placeholder="🔍 Search my finds… try &quot;towel&quot; or &quot;chopper&quot;" aria-label="Search products">
+  </div>
+
   <div class="links">
     <a class="featured" href="https://ghostjones.gumroad.com/l/mudrkx">Free: the check I run before I post (8 violations taught me)</a>
     <a href="https://ghostjones.gumroad.com/l/mdahpm">How I run my TikTok Shop with Muse</a>
@@ -42,40 +58,79 @@
   </div>
 
   <div class="section">Latest videos</div>
-  <div class="links">
-    <a href="https://www.tiktok.com/@luxlyife/video/7723597225959378190">The 360 faucet sprayer — 3 spray modes</a>
-    <a href="https://www.tiktok.com/@luxlyife/video/7723250912126373133">The blanket that says I Love You More</a>
-    <a href="https://www.tiktok.com/@luxlyife/video/7723251942461312270">The crochet rose blanket that becomes a bouquet</a>
-    <a href="https://www.tiktok.com/@luxlyife/video/7723523493790223629">Fun-shaped bandages — 300 in the box</a>
-    <a href="https://www.tiktok.com/@luxlyife/video/7721598421836090654">The waffle towels everybody's asking about</a>
-    <a href="https://www.tiktok.com/@luxlyife/video/7721598751386766623">Thick cotton towels, the 600 GSM ones</a>
-    <a href="https://www.tiktok.com/@luxlyife/video/7722414900903021838">The 8-piece matching towel set</a>
-    <a href="https://www.tiktok.com/@luxlyife/video/7722416154630786318">The 18-piece towel set — 550 GSM</a>
-    <a href="https://www.tiktok.com/@luxlyife/video/7722423347476204814">Thick 600 GSM bath towels, set of 4</a>
+  <div class="cards">
+    <a class="card" href="https://www.tiktok.com/@luxlyife/video/7723597225959378190"><span class="tile">🚰</span><span class="meta"><span class="name">The 360 faucet sprayer — 3 spray modes</span><span class="store">TikTok video</span></span></a>
+    <a class="card" href="https://www.tiktok.com/@luxlyife/video/7723250912126373133"><span class="tile">💌</span><span class="meta"><span class="name">The blanket that says I Love You More</span><span class="store">TikTok video</span></span></a>
+    <a class="card" href="https://www.tiktok.com/@luxlyife/video/7723251942461312270"><span class="tile">🌹</span><span class="meta"><span class="name">The crochet rose blanket that becomes a bouquet</span><span class="store">TikTok video</span></span></a>
+    <a class="card" href="https://www.tiktok.com/@luxlyife/video/7723523493790223629"><span class="tile">🩹</span><span class="meta"><span class="name">Fun-shaped bandages — 300 in the box</span><span class="store">TikTok video</span></span></a>
+    <a class="card" href="https://www.tiktok.com/@luxlyife/video/7721598421836090654"><span class="tile">🧺</span><span class="meta"><span class="name">The waffle towels everybody's asking about</span><span class="store">TikTok video</span></span></a>
+    <a class="card" href="https://www.tiktok.com/@luxlyife/video/7721598751386766623"><span class="tile">🛁</span><span class="meta"><span class="name">Thick cotton towels, the 600 GSM ones</span><span class="store">TikTok video</span></span></a>
+    <a class="card" href="https://www.tiktok.com/@luxlyife/video/7722414900903021838"><span class="tile">🧺</span><span class="meta"><span class="name">The 8-piece matching towel set</span><span class="store">TikTok video</span></span></a>
+    <a class="card" href="https://www.tiktok.com/@luxlyife/video/7722416154630786318"><span class="tile">🧺</span><span class="meta"><span class="name">The 18-piece towel set — 550 GSM</span><span class="store">TikTok video</span></span></a>
+    <a class="card" href="https://www.tiktok.com/@luxlyife/video/7722423347476204814"><span class="tile">🛁</span><span class="meta"><span class="name">Thick 600 GSM bath towels, set of 4</span><span class="store">TikTok video</span></span></a>
   </div>
 
-  <div class="section">Shop the finds</div>
-  <div class="links">
-    <a href="https://link.amazon/B01zVAMRa">Turkish Cotton Towel Set — Amazon</a>
-    <a href="https://link.amazon/B08qJOup2">🏈 Wave Runner LED Light-Up Football — Amazon</a>
-    <a href="https://www.tiktok.com/t/ZP95B2XVr2hTW-EGAev">Coffee Mug Warmer — Shop on TikTok</a>
-    <a href="https://www.tiktok.com/t/ZP95BsCFXcp9b-9O6Fr">Waterproof Pet Blanket — Shop on TikTok</a>
-    <a href="https://www.tiktok.com/t/ZP95BGMXngRHM-K8yVJ">Waterproof Chair Covers — Shop on TikTok</a>
-    <a href="https://www.amazon.com/dp/B01LLSNG1E?tag=luxlyife-20">Twinkle Star 300 LED Curtain String Lights (Warm White)</a>
-    <a href="https://www.amazon.com/dp/B0158EQJSY?tag=luxlyife-20">Bedsure GentleSoft Sherpa Fleece Throw</a>
-    <a href="https://walmrt.us/4zC5V2q">Walmart Storefront</a>
-    <a href="https://link.amazon/B08XVWkjg">🚤 RC Speed Boat — Amazon</a>
-    <a href="https://www.amazon.com/dp/B0GSTQ3DTL/ref=cm_sw_r_as_gl_apa_gl_i_FW0FVYPYJAX70SPT8G32?linkCode=ml1&tag=luxlyife-20&linkId=484cc4c5bce2a37a343c361a489a067b&gaOptInStatus=true">✨ Glitter Squishy Cubes — Amazon</a>
-    <a href="https://link.amazon/B0gfsBn7W">Fullstar Vegetable Chopper — Amazon</a>
-    <a href="https://www.amazon.com/dp/B0899F71ZC?tag=luxlyife-20">Bamboo Bathtub Tray — Amazon</a>
-    <a href="https://www.amazon.com/dp/0735211299?tag=luxlyife-20">Atomic Habits (Hardcover) — Amazon</a>
-    <a href="https://www.amazon.com/dp/1401971369?tag=luxlyife-20">The Let Them Theory (Hardcover) — Amazon</a>
-    <a href="https://www.walmart.com/ip/19920723166">Pioneer Woman 8-in-1 Food Slicer — Walmart</a>
-    <a href="https://www.walmart.com/ip/19123673970">Better Homes &amp; Gardens Glass Table Lamp — Walmart</a>
-    <a href="https://www.walmart.com/ip/12409561927">SpaceAid Jumbo Vacuum Storage Bags — Walmart</a>
-    <a href="https://www.walmart.com/ip/8207369544">SpaceAid Sheet Organizers (4-Pack) — Walmart</a>
-    <a href="https://www.walmart.com/ip/19392162749">Swayvoo Under-Sink Organizer (2-Pack) — Walmart</a>
+  <div class="section">Kitchen</div>
+  <div class="cards">
+    <a class="card" href="https://link.amazon/B0gfsBn7W"><img class="thumb" loading="lazy" referrerpolicy="no-referrer" src="https://m.media-amazon.com/images/I/71h3IcDfXGL.jpg" alt="Fullstar Vegetable Chopper"><span class="meta"><span class="name">Fullstar Vegetable Chopper</span><span class="store">Amazon</span></span></a>
+    <a class="card" href="https://www.walmart.com/ip/19920723166"><img class="thumb" loading="lazy" referrerpolicy="no-referrer" src="https://i5.walmartimages.com/seo/The-Pioneer-Woman-Agatha-Green-8-in-1-Food-Slicer-Chopper_e455020d-829a-4918-8e4f-7fa73a2fde91.4c8c825baac9ef69ee57a1776f6ac99e.jpeg" alt="Pioneer Woman 8-in-1 Food Slicer"><span class="meta"><span class="name">Pioneer Woman 8-in-1 Food Slicer</span><span class="store">Walmart</span></span></a>
+    <a class="card" href="https://www.tiktok.com/t/ZP95B2XVr2hTW-EGAev"><span class="tile">☕</span><span class="meta"><span class="name">Coffee Mug Warmer</span><span class="store">Shop on TikTok</span></span></a>
   </div>
+
+  <div class="section">Home &amp; Bath</div>
+  <div class="cards">
+    <a class="card" href="https://link.amazon/B01zVAMRa"><span class="tile">🧺</span><span class="meta"><span class="name">Turkish Cotton Towel Set</span><span class="store">Amazon</span></span></a>
+    <a class="card" href="https://www.amazon.com/dp/B01LLSNG1E?tag=luxlyife-20"><img class="thumb" loading="lazy" referrerpolicy="no-referrer" src="https://m.media-amazon.com/images/I/81c08vmIcML._AC_SL1500_.jpg" alt="Twinkle Star 300 LED Curtain String Lights (Warm White)"><span class="meta"><span class="name">Twinkle Star 300 LED Curtain String Lights (Warm White)</span><span class="store">Amazon</span></span></a>
+    <a class="card" href="https://www.amazon.com/dp/B0158EQJSY?tag=luxlyife-20"><img class="thumb" loading="lazy" referrerpolicy="no-referrer" src="https://m.media-amazon.com/images/I/81XbhHaFNjL._AC_SL1500_.jpg" alt="Bedsure GentleSoft Sherpa Fleece Throw"><span class="meta"><span class="name">Bedsure GentleSoft Sherpa Fleece Throw</span><span class="store">Amazon</span></span></a>
+    <a class="card" href="https://www.amazon.com/dp/B0899F71ZC?tag=luxlyife-20"><img class="thumb" loading="lazy" referrerpolicy="no-referrer" src="https://m.media-amazon.com/images/I/61LDqwq53WL.jpg" alt="Bamboo Bathtub Tray"><span class="meta"><span class="name">Bamboo Bathtub Tray</span><span class="store">Amazon</span></span></a>
+    <a class="card" href="https://www.tiktok.com/t/ZP95BsCFXcp9b-9O6Fr"><span class="tile">🐾</span><span class="meta"><span class="name">Waterproof Pet Blanket</span><span class="store">Shop on TikTok</span></span></a>
+    <a class="card" href="https://www.tiktok.com/t/ZP95BGMXngRHM-K8yVJ"><span class="tile">🪑</span><span class="meta"><span class="name">Waterproof Chair Covers</span><span class="store">Shop on TikTok</span></span></a>
+    <a class="card" href="https://www.walmart.com/ip/19123673970"><img class="thumb" loading="lazy" referrerpolicy="no-referrer" src="https://i5.walmartimages.com/seo/Better-Homes-Gardens-Lyla-8-5-in-Green-Glass-Rechargeable-LED-Portable-Table-Lamp-with-Dimmable-Touch-Sensor_3e09444c-00be-420c-a953-6049f4c467a2.bda7e88fdbbd484aa42028e6a0a1fdde.jpeg" alt="Better Homes &amp; Gardens Glass Table Lamp"><span class="meta"><span class="name">Better Homes &amp; Gardens Glass Table Lamp</span><span class="store">Walmart</span></span></a>
+    <a class="card" href="https://www.walmart.com/ip/12409561927"><img class="thumb" loading="lazy" referrerpolicy="no-referrer" src="https://i5.walmartimages.com/seo/SpaceAid-Jumbo-Vacuum-Storage-Bags-Space-Saver-Sealer-Compression-Bags-X-Large-3-Pack_99debe7d-1acd-4098-8f41-dc429dd5389d.4e811e90bdd530cea72dce0f7512913a.jpeg" alt="SpaceAid Jumbo Vacuum Storage Bags"><span class="meta"><span class="name">SpaceAid Jumbo Vacuum Storage Bags</span><span class="store">Walmart</span></span></a>
+    <a class="card" href="https://www.walmart.com/ip/8207369544"><img class="thumb" loading="lazy" referrerpolicy="no-referrer" src="https://i5.walmartimages.com/seo/SpaceAid-4-Pack-Sheet-Organizers-and-Storage-Queen-King-Size-Gray-Fabric_175f6791-e61c-4898-b1d4-88ca420e14dc.6085636003cd4961eb0100ac630e57f2.jpeg" alt="SpaceAid Sheet Organizers (4-Pack)"><span class="meta"><span class="name">SpaceAid Sheet Organizers (4-Pack)</span><span class="store">Walmart</span></span></a>
+    <a class="card" href="https://www.walmart.com/ip/19392162749"><img class="thumb" loading="lazy" referrerpolicy="no-referrer" src="https://i5.walmartimages.com/seo/Swayvoo-Under-Sink-Organizer-2-Pack-2-Tier-Adjustable-Sliding-Under-Sink-Storage-for-Bathroom-Kitchen-Cabinet-Pull-Out-Basket-Organizer-Black_aca3d057-f051-46dc-854e-9e01a479b7a4.9bb8fec045a587003c13172040dc0033.png" alt="Swayvoo Under-Sink Organizer (2-Pack)"><span class="meta"><span class="name">Swayvoo Under-Sink Organizer (2-Pack)</span><span class="store">Walmart</span></span></a>
+  </div>
+
+  <div class="section">Books</div>
+  <div class="cards">
+    <a class="card" href="https://www.amazon.com/dp/0735211299?tag=luxlyife-20"><img class="thumb" loading="lazy" referrerpolicy="no-referrer" src="https://images-na.ssl-images-amazon.com/images/I/81bGKUa1e0L._AC_UL600_SR600,400_.jpg" alt="Atomic Habits (Hardcover)"><span class="meta"><span class="name">Atomic Habits (Hardcover)</span><span class="store">Amazon</span></span></a>
+    <a class="card" href="https://www.amazon.com/dp/1401971369?tag=luxlyife-20"><img class="thumb" loading="lazy" referrerpolicy="no-referrer" src="https://m.media-amazon.com/images/I/911UmVYIcBL.jpg" alt="The Let Them Theory (Hardcover)"><span class="meta"><span class="name">The Let Them Theory (Hardcover)</span><span class="store">Amazon</span></span></a>
+  </div>
+
+  <div class="section">More Finds</div>
+  <div class="cards">
+    <a class="card" href="https://link.amazon/B08qJOup2"><span class="tile">🏈</span><span class="meta"><span class="name">🏈 Wave Runner LED Light-Up Football</span><span class="store">Amazon</span></span></a>
+    <a class="card" href="https://link.amazon/B08XVWkjg"><span class="tile">🚤</span><span class="meta"><span class="name">🚤 RC Speed Boat</span><span class="store">Amazon</span></span></a>
+    <a class="card" href="https://www.amazon.com/dp/B0GSTQ3DTL/ref=cm_sw_r_as_gl_apa_gl_i_FW0FVYPYJAX70SPT8G32?linkCode=ml1&tag=luxlyife-20&linkId=484cc4c5bce2a37a343c361a489a067b&gaOptInStatus=true"><img class="thumb" loading="lazy" referrerpolicy="no-referrer" src="https://m.media-amazon.com/images/I/716+5XZ3xpL.jpg" alt="Glitter Squishy Cubes"><span class="meta"><span class="name">✨ Glitter Squishy Cubes</span><span class="store">Amazon</span></span></a>
+    <a class="card" href="https://walmrt.us/4zC5V2q"><span class="tile">🛒</span><span class="meta"><span class="name">Walmart Storefront</span><span class="store">Walmart</span></span></a>
+  </div>
+
+  <p class="noresults" id="noresults">Nothing matches that search — try a shorter word.</p>
+
+  <script>
+    (function () {
+      var input = document.getElementById('finder');
+      var noresults = document.getElementById('noresults');
+      input.addEventListener('input', function () {
+        var q = input.value.trim().toLowerCase();
+        var anyVisible = false;
+        document.querySelectorAll('.cards').forEach(function (group) {
+          var groupVisible = false;
+          group.querySelectorAll('.card').forEach(function (card) {
+            var hit = !q || card.textContent.toLowerCase().indexOf(q) !== -1;
+            card.style.display = hit ? '' : 'none';
+            if (hit) { groupVisible = true; anyVisible = true; }
+          });
+          group.style.display = groupVisible ? '' : 'none';
+          var heading = group.previousElementSibling;
+          if (heading && heading.classList.contains('section')) {
+            heading.style.display = groupVisible ? '' : 'none';
+          }
+        });
+        noresults.style.display = anyVisible ? 'none' : 'block';
+      });
+    })();
+  </script>
 
   <p class="disclosure">As an Amazon Associate I earn from qualifying purchases.</p>
   <footer>© Luxlyife</footer>
